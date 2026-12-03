@@ -1,36 +1,33 @@
 package com.Hypeday.user;
 
-
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.Hypeday.user.dto.UserDTO;
+import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/users")
 public class UserController {
 
-    private  final UserService userService;
+    private final UserService userService;
 
     public UserController(UserService userService) {
         this.userService = userService;
     }
 
-    public record CreateUserRequest(
-            @NotBlank(message = "Phone is required")
-            @Pattern(regexp = "^\\+91[6-9]\\d{9}$", message = "Enter a valid Indian phone number")
-            String phone,
-
-            @Size(max = 50, message = "Name is too long")
-            String name
-    ) {}
-
-    @PostMapping
-    public User create(@RequestBody CreateUserRequest req ){
-        return userService.createUser(req.phone, req.name);
+    // CHANGED: "who am I?" - the app calls this when it opens
+    @GetMapping("/me")
+    public UserDTO.UserResponse me(@AuthenticationPrincipal Jwt jwt) {
+        Long userId = Long.valueOf(jwt.getSubject());   // id from the token
+        return userService.getProfile(userId);
     }
 
+    // CHANGED: replaces POST /users - fill in or edit the profile
+    @PatchMapping("/me")
+    public UserDTO.UserResponse updateMe(@AuthenticationPrincipal Jwt jwt,
+                                         @Valid @RequestBody UserDTO.UpdateProfileRequest req) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        return userService.updateProfile(userId, req);
+    }
 }

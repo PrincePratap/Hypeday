@@ -1,6 +1,7 @@
 package com.Hypeday.auth;
 
-
+import com.Hypeday.auth.dto.LoginDTO;
+import com.Hypeday.auth.jwt.JwtService;
 import com.Hypeday.common.ApiException;
 import com.Hypeday.user.User;
 import com.Hypeday.user.UserRepository;
@@ -8,30 +9,35 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.Optional;
 
 @Service
 public class AuthService {
 
     private final OtpService otpService;
     private final UserRepository userRepository;
+    private final JwtService jwtService;   // CHANGED: final
 
-    public AuthService(OtpService otpService, UserRepository userRepository) {
+    // CHANGED: JwtService added, so Spring passes it in
+    public AuthService(OtpService otpService, UserRepository userRepository, JwtService jwtService) {
         this.otpService = otpService;
         this.userRepository = userRepository;
+        this.jwtService = jwtService;
     }
 
-    public User login(String phone, String otp) {
-        // 1. check the code
-        if (!otpService.verifyOtp(phone, otp)) {
+    public LoginDTO.LoginResponse login(LoginDTO.LoginRequest request) {
+        // CHANGED: check the OTP first. Wrong code means no token.
+        if (!otpService.verifyOtp(request.phone(), request.otp())) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid or expired OTP");
         }
 
-        // 2. find the user, or create a new one
-        User user = userRepository.findByPhone(phone)
-                .orElseGet(() -> userRepository.save(new User(phone)));
+        Optional<User> existing = userRepository.findByPhone(request.phone());
+        boolean newUser = existing.isEmpty();
 
-        // 3. remember when they last logged in
+        User user = existing.orElseGet(() -> new User(request.phone()));   // CHANGED: no double save
         user.setLastLoginAt(Instant.now());
-        return userRepository.save(user);
+        User saved = userRepository.save(user);   // one save does both create and update
+
+        return new LoginDTO.LoginResponse(jwtService.createToken(saved), saved.getId(), newUser);
     }
 }

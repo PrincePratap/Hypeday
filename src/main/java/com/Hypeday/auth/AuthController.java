@@ -1,11 +1,8 @@
 package com.Hypeday.auth;
 
+import com.Hypeday.auth.dto.LoginDTO;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
@@ -21,12 +18,16 @@ public class AuthController {
         this.authService = authService;
     }
 
-    public record OtpRequest(@NotBlank String phone) {}
-    public record VerifyRequest(@NotBlank String phone, @NotBlank String otp) {}
-
     @PostMapping("/otp/request")
-    public Map<String, String> requestOtp(@Valid @RequestBody OtpRequest req) {
+    public Map<String, String> requestOtp(@Valid @RequestBody LoginDTO.OtpRequest req) {
         otpService.sendOtp(req.phone());
         return Map.of("message", "OTP sent");
     }
+
+    @PostMapping("/otp/verify")   // CHANGED: lowercase, clearer name
+    public LoginDTO.LoginResponse login(@Valid @RequestBody LoginDTO.LoginRequest req) {
+        return authService.login(req);
+    }
+
+
 }

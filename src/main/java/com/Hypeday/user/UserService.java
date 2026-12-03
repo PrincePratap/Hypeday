@@ -1,24 +1,41 @@
 package com.Hypeday.user;
 
+import com.Hypeday.common.ApiException;
+import com.Hypeday.user.dto.UserDTO;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+
+import java.time.Instant;
 
 @Service
 public class UserService {
 
-    private  final  UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository){
         this.userRepository = userRepository;
     }
 
-    public User createUser(String phone, String name) {
-        if (userRepository.existsByPhone(phone)) {           // rule: no duplicates
-            throw new RuntimeException("Phone already registered");
-        }
-        User user = new User(phone);
-        user.setName(name);
-        return userRepository.save(user);                     // INSERT into users
+    public UserDTO.UserResponse getProfile(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
+        return UserDTO.UserResponse.from(user);
     }
 
+    public UserDTO.UserResponse updateProfile(Long userId, UserDTO.UpdateProfileRequest req) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND,"User not found "));
 
+        user.setName(req.name());
+        user.setUsername(req.username());
+
+        if (req.showBirthYear() != null) {          // only change it if the app sent it
+            user.setShowBirthYear(req.showBirthYear());
+        }
+        user.setBirthday(req.birthday());
+        user.setProfileCompleted(true);
+        user.setUpdatedAt(Instant.now());
+
+        return UserDTO.UserResponse.from(user);
+    }
 }
