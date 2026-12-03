@@ -1,124 +1,180 @@
-# Hypeday Backend
+# 🎉 Hypeday
 
-Backend for **Hypeday**, a social birthday and gift app: birthday reminders, wishlists, group gifts, parties, and RSVPs.
+**A social birthday and gifting app.** Never miss a friend's birthday, share what you actually want, and chip in on gifts together.
 
-## Tech stack
+![Java](https://img.shields.io/badge/Java-21-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-brightgreen)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-blue)
+![Redis](https://img.shields.io/badge/Redis-red)
+![Status](https://img.shields.io/badge/status-in%20development-yellow)
 
-| Tool | Why |
+---
+
+## 📖 About the app
+
+Birthdays are fun, but planning them is messy. Someone forgets the date, three friends buy the same gift, the group chat argues about who paid what, and the birthday person gets something they never wanted.
+
+**Hypeday fixes that.**
+
+- **Remember every birthday.** Add friends and Hypeday reminds you before the day, so you're never the one who forgot.
+- **Gift what they actually want.** Everyone keeps a wishlist with real products, prices, and links. No more guessing.
+- **Keep the surprise.** When a friend reserves a gift, the birthday person can't see it, but everyone else can, so nobody buys the same thing twice.
+- **Split big gifts easily.** For something expensive, like headphones or a trip, friends chip in together. Hypeday shows how much is collected and how much is left, in ₹.
+- **Plan the party.** Create a party, invite friends, and track who's coming and who has paid their share.
+
+It's built for **students and young people in India**: sign in with just your phone number, everything is in rupees, and the look is warm and playful, like a celebration, not a shopping site.
+
+---
+
+## 📋 Project info
+
+| | |
 |---|---|
-| Java 21 + Spring Boot 4.2 | The main framework |
-| PostgreSQL | Stores users, wishlists, and parties |
-| Redis | Stores OTPs for 5 minutes, then deletes them |
-| Spring Security + JWT | Login tokens |
-| Docker Compose | Runs Postgres and Redis locally |
+| **App name** | Hypeday |
+| **Type** | Social birthday and gifting app |
+| **Platform** | Android (planned), with a web admin panel |
+| **Target users** | Students and young people in India (16–30) |
+| **Currency** | ₹ INR |
+| **App language** | English (Hindi planned) |
+| **Login** | Phone number + OTP |
+| **Status** | In development |
 
-## Run it locally
+## 💻 Languages used
 
-1. Start **Docker Desktop**.
-2. Open the project in IntelliJ and run `HypedayApplication`. Spring Boot starts Postgres and Redis from `compose.yaml` on its own.
-3. The API runs at `http://localhost:8080`.
+| Language | Used for |
+|---|---|
+| **Java 21** | Backend logic (Spring Boot) |
+| **SQL** | PostgreSQL database tables and queries |
+| **HTML** | UI prototypes and admin panel |
+| **CSS** | Styling, colours, and layout |
+| **JavaScript** | Interactivity in UI prototypes |
+| **YAML / Properties** | Configuration (`compose.yaml`, `application.properties`) |
 
-`application.properties` needs:
+## 🧑‍💻 Tools
 
-```properties
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-app.jwt.secret=dev-only-secret-change-me-later-0123456789abcdef
-```
+| Tool | Used for |
+|---|---|
+| IntelliJ IDEA | Writing and running the backend |
+| Maven | Building the project and managing libraries |
+| Docker Desktop | Running PostgreSQL and Redis locally |
+| Postman | Testing the API |
+| Git & GitHub | Version control |
 
-## Package structure
+---
+
+## ✨ Features
+
+| Feature | What it does |
+|---|---|
+| 🔔 **Birthday reminders** | Get notified before your friends' birthdays |
+| 🎁 **Wishlists** | Add gifts you want, with price, link, and priority |
+| 🤫 **Secret reservations** | Friends reserve a gift without the birthday person knowing |
+| 💸 **Group gifts** | Friends chip in together, with live tracking of money collected |
+| 🥳 **Parties & RSVP** | Plan a party, invite friends, track who's coming and who's paid |
+| 🔐 **Phone OTP login** | Sign in with just a phone number, no password |
+| 🛠️ **Admin panel** | Manage users, content, and payments |
+
+Prices are in **₹ (INR)**. The design is warm and friendly (coral, lavender, and peach, Material 3 style), not a shopping-site look.
+
+---
+
+## 📁 Repository structure
+
+This checkout contains the Spring Boot backend:
 
 ```text
-com.Hypeday/
-├── config/      SecurityConfig: which URLs are open, JWT encoder/decoder
-├── common/      ApiException, GlobalExceptionHandler (clean JSON errors)
-├── auth/        login with OTP: AuthController, AuthService, OtpService, JwtService, dto/
-├── user/        User entity, repository, service, controller, dto/
-└── wishlist/    WishlistItem entity, dto/
+hypeday/
+├── compose.yaml
+├── pom.xml
+├── README.md
+└── src/
+    ├── main/
+    └── test/
 ```
 
-Each feature follows the same layers:
-**Controller** (receives HTTP) → **Service** (business rules) → **Repository** (database) → **Entity** (table).
+The Android app and web admin panel are planned client applications and are not included in this backend repository.
 
-## How login works
+### ⚙️ Backend
 
-1. The app sends a phone number. The server makes a 6-digit OTP, saves it in Redis for 5 minutes, and prints it to the console (SMS comes later).
-2. The app sends the phone and OTP. If they match, the OTP is deleted, so it works only once.
-3. The server finds the user, or creates one if the number is new, and returns a **JWT token** plus `newUser`.
-4. `newUser: true` sends the app to the Register screen. `false` goes to Home.
-5. The app sends the token with every later request as `Authorization: Bearer <token>`.
+REST API built with Spring Boot. The application code is under `src/`; local PostgreSQL and Redis services are configured in `compose.yaml`.
 
-Only `/auth/**` is open. Every other endpoint needs a token, or it returns 401.
+---
 
-## API
+## 🧰 Tech stack
 
-### Auth (no token needed)
-
-**`POST /auth/otp/request`**
-
-```json
-{ "phone": "+919876543210" }
-```
-
-**`POST /auth/otp/verify`**
-
-```json
-{ "phone": "+919876543210", "otp": "123456" }
-```
-
-Reply:
-
-```json
-{ "token": "eyJhbGci...", "userId": 1, "newUser": true }
-```
-
-### User (token needed)
-
-**`GET /users/me`**: the logged-in user's profile.
-
-**`PATCH /users/me`**: fill in or edit the profile.
-
-```json
-{
-  "name": "Aditya",
-  "username": "aditya_23",
-  "birthday": "1996-03-23",
-  "bio": "Gift hunter",
-  "showBirthYear": false,
-  "birthdayVisibility": "FRIENDS"
-}
-```
-
-## Errors
-
-Every error comes back as:
-
-```json
-{ "error": "Invalid or expired OTP" }
-```
-
-| Code | Meaning |
+| Layer | Tech |
 |---|---|
-| 400 | Bad input (failed validation) |
-| 401 | No token, bad token, or wrong OTP |
-| 404 | Not found |
-| 409 | Already exists (for example, username taken) |
+| UI prototypes | HTML, CSS, JavaScript |
+| Backend | Java 21, Spring Boot 4.2 |
+| Database | PostgreSQL |
+| Cache / OTP | Redis |
+| Auth | Spring Security + JWT |
+| Local setup | Docker Compose |
 
-## Conventions
+---
 
-- Money is stored in **paise** as `Long`: ₹2,499 is `249900`.
-- Phone numbers are `String` with `+91`.
-- Enums are stored as text (`@Enumerated(EnumType.STRING)`).
-- Entities never go out as JSON. Use DTOs: `XxxRequest` coming in, `XxxResponse` going out.
+## 🚀 Getting started
 
-## Status
+### Backend
 
-- [x] User entity and repository
-- [x] OTP login with JWT
+**Needs:** Java 21 and Docker Desktop. IntelliJ IDEA (or another Java IDE) is recommended.
+
+1. Start **Docker Desktop**.
+2. Open this project in IntelliJ and run `HypedayApplication`. Spring Boot's Docker Compose support starts PostgreSQL and Redis from `compose.yaml`.
+3. The API runs at `http://localhost:8080`.
+
+Quick test:
+
+```bash
+curl -X POST http://localhost:8080/auth/otp/request \
+  -H "Content-Type: application/json" \
+  -d '{"phone": "+919876543210"}'
+```
+
+The OTP is printed in the console (real SMS comes later).
+
+---
+
+## 🔐 How login works
+
+```text
+Phone screen ──► POST /auth/otp/request ──► OTP saved in Redis (5 min)
+                                                     │
+OTP screen ───► POST /auth/otp/verify ──► checks OTP, finds or creates user
+                                                     │
+                                       returns { token, userId, newUser }
+                                                     │
+                         newUser: true ──► Register screen ──► PATCH /users/me
+                         newUser: false ─► Home screen
+```
+
+Every later request sends `Authorization: Bearer <token>`.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] User model
+- [x] Phone OTP login with JWT
 - [x] Profile view and edit
-- [ ] Wishlist: repository, service, controller
-- [ ] Contributions (who paid how much)
-- [ ] Parties and RSVPs
-- [ ] Friends
+- [ ] Wishlist API
+- [ ] Group gift contributions
+- [ ] Parties and RSVP
+- [ ] Friends and birthday reminders
+- [ ] Push notifications (FCM)
 - [ ] Real SMS provider
-- [ ] Flyway migrations instead of `ddl-auto`
+- [ ] Payments (UPI)
+- [ ] Android app
+- [ ] Web admin panel
+
+---
+
+## 🤝 Contributing
+
+This is a personal learning project, but ideas and feedback are welcome. Open an issue to suggest something.
+
+---
+
+## 📄 License
+
+MIT. Use it, learn from it, build on it.
