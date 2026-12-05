@@ -1,10 +1,12 @@
 package com.Hypeday.wishlist.dto;
 
 
-import jakarta.annotation.Priority;
+import com.Hypeday.wishlist.entity.WishlistItem;
+import com.Hypeday.wishlist.enums.Priority;
+import com.Hypeday.wishlist.enums.Status;
+import com.Hypeday.wishlist.enums.Visibility;
 import jakarta.validation.constraints.*;
 
-import java.beans.Visibility;
 import java.time.LocalDate;
 
 public class WishlistDTO {

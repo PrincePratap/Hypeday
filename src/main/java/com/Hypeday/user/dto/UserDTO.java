@@ -1,7 +1,7 @@
 package com.Hypeday.user.dto;
 
 import com.Hypeday.user.enums.BirthdayVisibility;
-import com.Hypeday.user.User;
+import com.Hypeday.user.entity.User;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;

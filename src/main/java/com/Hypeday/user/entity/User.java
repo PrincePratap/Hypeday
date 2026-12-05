@@ -1,4 +1,4 @@
-package com.Hypeday.user;
+package com.Hypeday.user.entity;
 
 import com.Hypeday.user.enums.BirthdayVisibility;
 import com.Hypeday.user.enums.Role;

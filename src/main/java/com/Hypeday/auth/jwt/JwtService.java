@@ -1,6 +1,6 @@
 package com.Hypeday.auth.jwt;
 
-import com.Hypeday.user.User;
+import com.Hypeday.user.entity.User;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;

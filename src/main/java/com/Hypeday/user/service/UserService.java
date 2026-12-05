@@ -1,7 +1,9 @@
-package com.Hypeday.user;
+package com.Hypeday.user.service;
 
 import com.Hypeday.common.ApiException;
+import com.Hypeday.user.repository.UserRepository;
 import com.Hypeday.user.dto.UserDTO;
+import com.Hypeday.user.entity.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 

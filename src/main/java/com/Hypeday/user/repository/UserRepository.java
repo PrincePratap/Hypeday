@@ -1,9 +1,8 @@
-package com.Hypeday.user;
+package com.Hypeday.user.repository;
 
+import com.Hypeday.user.entity.User;
 import com.Hypeday.user.enums.UserStatus;
-import io.lettuce.core.dynamic.annotation.Param;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 
 import java.time.Instant;
 import java.util.List;

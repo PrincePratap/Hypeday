@@ -3,8 +3,8 @@ package com.Hypeday.auth;
 import com.Hypeday.auth.dto.LoginDTO;
 import com.Hypeday.auth.jwt.JwtService;
 import com.Hypeday.common.ApiException;
-import com.Hypeday.user.User;
-import com.Hypeday.user.UserRepository;
+import com.Hypeday.user.entity.User;
+import com.Hypeday.user.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
