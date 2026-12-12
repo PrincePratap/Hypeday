@@ -27,8 +27,7 @@ public class GroupController {
         this.service = service;
     }
 
-    // POST /api/groups -> 201 Created, Location: /api/groups/{id}
-    // Principal comes from your JWT filter; getName() is the username.
+
     @PostMapping
     public GroupResponse create(@Valid @RequestBody CreateGroupRequest req, Jwt jwt ) {
         Long userId = Long.valueOf(jwt.getSubject());
