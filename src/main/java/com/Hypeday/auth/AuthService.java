@@ -38,6 +38,6 @@ public class AuthService {
         user.setLastLoginAt(Instant.now());
         User saved = userRepository.save(user);   // one save does both create and update
 
-        return new LoginDTO.LoginResponse(jwtService.createToken(saved), saved.getId(), newUser);
+        return LoginDTO.LoginResponse.from(user, jwtService.createToken(saved));
     }
 }
