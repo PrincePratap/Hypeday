@@ -3,9 +3,7 @@ package com.Hypeday.user;
 import com.Hypeday.common.ApiException;
 import com.Hypeday.user.dto.UserDTO;
 import com.Hypeday.user.entity.User;
-import com.Hypeday.user.repository.UserContactRepository;
 import com.Hypeday.user.repository.UserRepository;
-import com.Hypeday.user.service.ContactService;
 import com.Hypeday.user.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -22,15 +20,11 @@ import static java.lang.Long.valueOf;
 public class UserController {
 
     private final UserService userService;
-    private final ContactService contactService;
     private final UserRepository userRepository;
-    private  final UserContactRepository userContactRepository;
 
-    public UserController(UserService userService, ContactService contactService, UserRepository userRepository, UserContactRepository userContactRepository) {
+    public UserController(UserService userService,   UserRepository userRepository ) {
         this.userService = userService;
-        this.contactService = contactService;
         this.userRepository = userRepository;
-        this.userContactRepository = userContactRepository;
     }
 
     // CHANGED: "who am I?" - the app calls this when it opens
@@ -55,11 +49,11 @@ public class UserController {
         return userService.addContact(userId,request);
     }
 
-    @GetMapping("/contacts/count")
-    public Map<String, Long> countFriends(@AuthenticationPrincipal Jwt jwt) {
-        Long userId = Long.valueOf(jwt.getSubject());
-        User me = userRepository.findById(userId)
-                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
-        return Map.of("total", userContactRepository.countMutualFriends(userId, me.getPhone()));
-    }
+//    @GetMapping("/contacts/count")
+//    public Map<String, Long> countFriends(@AuthenticationPrincipal Jwt jwt) {
+//        Long userId = Long.valueOf(jwt.getSubject());
+//        User me = userRepository.findById(userId)
+//                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
+//        return Map.of("total", userContactRepository.countMutualFriends(userId, me.getPhone()));
+//    }
 }

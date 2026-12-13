@@ -50,12 +50,9 @@ public class User {
     }
 
     @ElementCollection
-    @CollectionTable(
-            name = "user_contacts",
-            joinColumns = @JoinColumn(name = "user_id")
-    )
+    @CollectionTable(name = "user_contactss", joinColumns = @JoinColumn(name = "user_id"))
+    @Column(name = "phone")
     private Set<String> contacts = new HashSet<>();
-
 
 
     public List<String> getFriends() {

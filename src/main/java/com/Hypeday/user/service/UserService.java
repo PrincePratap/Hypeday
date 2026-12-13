@@ -45,17 +45,26 @@ public class UserService {
             Long userId,
             UserDTO.ContactSyncRequest userNumbers
     ) {
-
         User user = userRepository.findById(userId)
                 .orElseThrow(() ->
                         new ApiException(
                                 HttpStatus.NOT_FOUND,
-                                "User not found"
+                                "User not found: " + userId
                         )
                 );
 
+        if (userNumbers.phoneNumbers() == null ||
+                userNumbers.phoneNumbers().isEmpty()) {
+            throw new ApiException(
+                    HttpStatus.BAD_REQUEST,
+                    "Phone numbers cannot be empty"
+            );
+        }
+
         for (String number : userNumbers.phoneNumbers()) {
-            user.getContacts().add(number);
+            if (number != null && !number.isBlank()) {
+                user.getContacts().add(number.trim());
+            }
         }
 
         userRepository.save(user);
