@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.ArrayList;
 
 @Service
 public class UserService {
@@ -40,4 +41,29 @@ public class UserService {
 
         return UserDTO.UserResponse.from(user);
     }
+    public UserDTO.ContactResponse addContact(
+            Long userId,
+            UserDTO.ContactSyncRequest userNumbers
+    ) {
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() ->
+                        new ApiException(
+                                HttpStatus.NOT_FOUND,
+                                "User not found"
+                        )
+                );
+
+        for (String number : userNumbers.phoneNumbers()) {
+            user.getContacts().add(number);
+        }
+
+        userRepository.save(user);
+
+        return new UserDTO.ContactResponse(
+                new ArrayList<>(user.getContacts())
+        );
+    }
+
+
 }

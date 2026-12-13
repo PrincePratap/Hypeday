@@ -6,6 +6,9 @@ import com.Hypeday.user.enums.UserStatus;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "users")
@@ -14,44 +17,60 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @Column(nullable = false, unique = true)
     private String phone;              // FIX: String, int is too small for 10 digits
-
     private String name;
-
     @Column(unique = true)
     private String username;
-
     private String avatarUrl;
     private String bio;
     private String email;
     private String gender;
     private String city;
     private String college;
-
     private LocalDate birthday;        // FIX: no default; the user enters it later
     private boolean showBirthYear = false;
-
     @Enumerated(EnumType.STRING)       // stores "FRIENDS", not a number
     private BirthdayVisibility birthdayVisibility = BirthdayVisibility.FRIENDS;
-
     @Enumerated(EnumType.STRING)
     private UserStatus status = UserStatus.ACTIVE;
-
     @Enumerated(EnumType.STRING)
     private Role role = Role.USER;
-
     private boolean profileCompleted = false;  // FIX: gave it a default
     private boolean isMinor = false;
     private String fcmToken;
-
     private Instant lastLoginAt;
 
+    public Set<String> getContacts() {
+        return contacts;
+    }
+
+    public void setContacts(Set<String> contacts) {
+        this.contacts = contacts;
+    }
+
+    @ElementCollection
+    @CollectionTable(
+            name = "user_contacts",
+            joinColumns = @JoinColumn(name = "user_id")
+    )
+    @Column(name = "phone_number")
+    private Set<String> contacts = new HashSet<>();
+
+
+
+    public List<String> getFriends() {
+        return friends;
+    }
+
+    public void setFriends(List<String> friends) {
+        this.friends = friends;
+    }
+
+    private List<String> friends;
     public Instant getCreatedAt() {
         return createdAt;
     }
-
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }

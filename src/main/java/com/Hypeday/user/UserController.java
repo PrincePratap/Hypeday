@@ -1,10 +1,8 @@
 package com.Hypeday.user;
 
 import com.Hypeday.common.ApiException;
-import com.Hypeday.user.dto.ContactSyncRequest;
 import com.Hypeday.user.dto.UserDTO;
 import com.Hypeday.user.entity.User;
-import com.Hypeday.user.entity.UserContact;
 import com.Hypeday.user.repository.UserContactRepository;
 import com.Hypeday.user.repository.UserRepository;
 import com.Hypeday.user.service.ContactService;
@@ -51,10 +49,10 @@ public class UserController {
     }
 
     @PostMapping("/contacts/sync")
-    public Map<String, Integer> sync(@AuthenticationPrincipal Jwt jwt,
-                                     @Valid @RequestBody ContactSyncRequest request) {
+    public UserDTO.ContactResponse addContacts(@AuthenticationPrincipal Jwt jwt,
+                                     @Valid @RequestBody UserDTO.ContactSyncRequest request) {
         Long userId = Long.valueOf(jwt.getSubject());
-        return Map.of("saved", contactService.sync(userId, request.phones()));
+        return userService.addContact(userId,request);
     }
 
     @GetMapping("/contacts/count")

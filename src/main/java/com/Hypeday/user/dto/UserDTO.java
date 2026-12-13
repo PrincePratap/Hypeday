@@ -5,6 +5,7 @@ import com.Hypeday.user.entity.User;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class UserDTO {
 
@@ -54,4 +55,16 @@ public class UserDTO {
                     u.getBirthdayVisibility(), u.isProfileCompleted());
         }
     }
+
+
+
+        public record ContactSyncRequest(
+                List<String> phoneNumbers
+        ) {}
+
+        public record ContactResponse(
+                List<String> contacts
+        ) {}
+
+
 }
