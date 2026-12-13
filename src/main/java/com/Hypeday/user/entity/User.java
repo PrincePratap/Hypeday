@@ -17,7 +17,7 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false, unique = true , name = "user_number")
+    @Column(nullable = false, unique = true)
     private String phone;              // FIX: String, int is too small for 10 digits
     private String name;
     @Column(unique = true)
@@ -54,7 +54,6 @@ public class User {
             name = "user_contacts",
             joinColumns = @JoinColumn(name = "user_id")
     )
-    @Column(name = "phone_number", nullable = false)
     private Set<String> contacts = new HashSet<>();
 
 
