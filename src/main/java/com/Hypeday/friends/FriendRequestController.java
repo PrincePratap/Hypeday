@@ -14,10 +14,12 @@ import java.util.List;
 public class FriendRequestController {
     private final FriendRequestService service;
 
-    @PostMapping("/{receiverId}")
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public FriendRequestResponse send(@AuthenticationPrincipal Long userId,
-                                      @PathVariable Long receiverId) {
+    public FriendRequestResponse send(
+            @AuthenticationPrincipal Long userId,
+            @RequestParam Long receiverId) {
+
         return service.send(userId, receiverId);
     }
 
