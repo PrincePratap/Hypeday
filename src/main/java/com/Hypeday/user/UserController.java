@@ -42,12 +42,16 @@ public class UserController {
         return userService.updateProfile(userId, req);
     }
 
+
+
     @PostMapping("/contacts/sync")
     public UserDTO.ContactResponse addContacts(@AuthenticationPrincipal Jwt jwt,
                                      @Valid @RequestBody UserDTO.ContactSyncRequest request) {
         Long userId = Long.valueOf(jwt.getSubject());
         return userService.addContact(userId,request);
     }
+
+
 
 //    @GetMapping("/contacts/count")
 //    public Map<String, Long> countFriends(@AuthenticationPrincipal Jwt jwt) {

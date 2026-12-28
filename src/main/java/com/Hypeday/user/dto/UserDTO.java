@@ -27,7 +27,9 @@ public class UserDTO {
             String gender,
             Boolean showBirthYear,
             BirthdayVisibility birthdayVisibility
-    ) {}
+    ) {
+
+    }
 
 
 

@@ -36,8 +36,13 @@ public class AuthService {
 
         User user = existing.orElseGet(() -> new User(request.phone()));   // CHANGED: no double save
         user.setLastLoginAt(Instant.now());
-        User saved = userRepository.save(user);   // one save does both create and update
+        User saved = userRepository.save(user);
 
-        return LoginDTO.LoginResponse.from(user, jwtService.createToken(saved));
+     // one save does both create and update
+        LoginDTO.LoginResponse response  = LoginDTO.LoginResponse.from(user, jwtService.createToken(saved));
+        System.out.println("Login request : "+ request );
+        System.out.println("Login response : "+ response );
+
+        return response;
     }
 }
