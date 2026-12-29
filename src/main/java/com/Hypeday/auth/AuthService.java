@@ -90,11 +90,16 @@ public class AuthService {
         user.setProfileCompleted(true);
         user.setUpdatedAt(Instant.now());
 
-        User save  = userRepository.save(user);
+        User saved  = userRepository.save(user);
 
 
+        LoginDTO.LoginResponse response =
+                LoginDTO.LoginResponse.from(
+                        saved,
+                        jwtService.createToken(saved)
+                );
 
-        return LoginDTO.LoginResponse.from()
+        return  response;
     }
 
 

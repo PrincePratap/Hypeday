@@ -3,6 +3,8 @@ package com.Hypeday.auth;
 import com.Hypeday.auth.dto.LoginDTO;
 import jakarta.validation.Valid;
 import lombok.extern.java.Log;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -31,9 +33,9 @@ public class AuthController {
     }
 
     @PostMapping("/setUser")
-    public LoginDTO.LoginResponse setUser (@Valid @RequestBody LoginDTO.seUserRequest request){
-
-        return
+    public LoginDTO.LoginResponse setUser (@AuthenticationPrincipal Jwt jwt,@Valid @RequestBody LoginDTO.seUserRequest request){
+        Long userId = Long.valueOf(jwt.getSubject());
+        return authService.setUser(userId,request);
     }
 
 
