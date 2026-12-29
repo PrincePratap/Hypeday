@@ -2,6 +2,7 @@ package com.Hypeday.auth;
 
 import com.Hypeday.auth.dto.LoginDTO;
 import jakarta.validation.Valid;
+import lombok.extern.java.Log;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -27,6 +28,12 @@ public class AuthController {
     @PostMapping("/otp/verify")   // CHANGED: lowercase, clearer name
     public LoginDTO.LoginResponse login(@Valid @RequestBody LoginDTO.LoginRequest req) {
         return authService.login(req);
+    }
+
+    @PostMapping("/setUser")
+    public LoginDTO.LoginResponse setUser (@Valid @RequestBody LoginDTO.seUserRequest request){
+
+        return
     }
 
 

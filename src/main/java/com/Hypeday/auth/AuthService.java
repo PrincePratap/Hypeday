@@ -25,24 +25,78 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
+
     public LoginDTO.LoginResponse login(LoginDTO.LoginRequest request) {
-        // CHANGED: check the OTP first. Wrong code means no token.
+
+        // Step 1: Verify OTP
         if (!otpService.verifyOtp(request.phone(), request.otp())) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid or expired OTP");
+            throw new ApiException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid or expired OTP"
+            );
         }
 
-        Optional<User> existing = userRepository.findByPhone(request.phone());
-        boolean newUser = existing.isEmpty();
+        // Step 2: Find existing user
+        Optional<User> existing =
+                userRepository.findByPhone(request.phone());
 
-        User user = existing.orElseGet(() -> new User(request.phone()));   // CHANGED: no double save
+        // Step 3: Create new user if not found
+        User user = existing.orElseGet(
+                () -> new User(request.phone())
+        );
+
+        // Step 4: Check profile completion
+        boolean isProfileIncomplete =
+                user.getName() == null || user.getName().isBlank()
+                        || user.getUsername() == null || user.getUsername().isBlank()
+                        || user.getBirthday() == null
+                        || user.getGender() == null || user.getGender().toString().isBlank();
+
+        user.setProfileCompleted(!isProfileIncomplete);
+
+        // Step 5: Update last login
         user.setLastLoginAt(Instant.now());
+
+        // Step 6: Save user
         User saved = userRepository.save(user);
 
-     // one save does both create and update
-        LoginDTO.LoginResponse response  = LoginDTO.LoginResponse.from(user, jwtService.createToken(saved));
-        System.out.println("Login request : "+ request );
-        System.out.println("Login response : "+ response );
+        // Step 7: Generate JWT and response
+        LoginDTO.LoginResponse response =
+                LoginDTO.LoginResponse.from(
+                        saved,
+                        jwtService.createToken(saved)
+                );
+
+        System.out.println("Login request received for phone: " + request.phone());
+        System.out.println("Profile completed: " + saved);
 
         return response;
     }
+
+    public  LoginDTO.LoginResponse setUser(Long userId, LoginDTO.seUserRequest req){
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND,"User not found "));
+
+        user.setName(req.name());
+        user.setUsername(req.username());
+        if (req.showBirthYear() != null) {          // only change it if the app sent it
+            user.setShowBirthYear(req.showBirthYear());
+        }
+        user.setGender(req.gender());
+        user.setAvatarUrl(req.avatarUrl());
+        user.setEmail(req.email());
+        user.setBio(req.bio());
+        user.setBirthday(req.birthday());
+        user.setProfileCompleted(true);
+        user.setUpdatedAt(Instant.now());
+
+        User save  = userRepository.save(user);
+
+
+
+        return LoginDTO.LoginResponse.from()
+    }
+
+
+
 }

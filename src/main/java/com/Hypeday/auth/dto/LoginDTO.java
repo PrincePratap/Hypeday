@@ -10,6 +10,21 @@ public class LoginDTO {
     public record LoginRequest(@NotBlank String phone, @NotBlank String otp) {
     }
 
+    public  record seUserRequest(
+            @NotBlank
+            String name,
+            @NotBlank
+            String username,
+            String gender,
+            String avatarUrl,
+            String email,
+            String bio,
+            LocalDate birthday,
+            Boolean showBirthYear
+    ){
+
+    }
+
     public record LoginResponse(
             String token,
             Long userId,
