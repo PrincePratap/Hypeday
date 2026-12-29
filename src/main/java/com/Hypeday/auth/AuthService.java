@@ -1,6 +1,7 @@
 package com.Hypeday.auth;
 
 import com.Hypeday.auth.dto.LoginDTO;
+import com.Hypeday.auth.dto.SearchDTO;
 import com.Hypeday.auth.jwt.JwtService;
 import com.Hypeday.common.ApiException;
 import com.Hypeday.user.entity.User;
@@ -9,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -100,6 +102,26 @@ public class AuthService {
                 );
 
         return  response;
+    }
+
+    public List<SearchDTO.SearchResponse> searchUser(String nameOrUsername) {
+
+        if (nameOrUsername == null || nameOrUsername.isBlank()) {
+            throw new ApiException(
+                    HttpStatus.BAD_REQUEST,
+                    "Search query cannot be empty"
+            );
+        }
+
+        return userRepository.findByNameOrUsername(nameOrUsername.trim())
+                .stream()
+                .map(user -> new SearchDTO.SearchResponse(
+                        user.getAvatarUrl(),
+                        user.getName(),
+                        user.getUsername(),
+                        user.getId()
+                ))
+                .toList();
     }
 
 

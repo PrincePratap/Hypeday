@@ -2,7 +2,9 @@ package com.Hypeday.user.repository;
 
 import com.Hypeday.user.entity.User;
 import com.Hypeday.user.enums.UserStatus;
+import io.lettuce.core.dynamic.annotation.Param;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.time.Instant;
 import java.util.List;
@@ -14,7 +16,12 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByPhone(String phone);
     Optional<User> findByEmail(String email);
     Optional<User> findByUsername(String username);
-    boolean existsByPhone(String phone);
+    @Query("""
+    SELECT u FROM User u
+    WHERE LOWER(u.name) LIKE LOWER(CONCAT('%', :search, '%'))
+       OR LOWER(u.username) LIKE LOWER(CONCAT('%', :search, '%'))
+""")
+    List<User> findByNameOrUsername(@Param("search") String search);   boolean existsByPhone(String phone);
     boolean existsByUsername(String username);
 
     // Search friends (like a search bar)
