@@ -27,12 +27,21 @@ public class UserController {
         this.userRepository = userRepository;
     }
 
+    @GetMapping("/existsByUsername")
+    public boolean existsByUsername(String username){
+        return userRepository.existsByUsername(username);
+    }
+
+
     // CHANGED: "who am I?" - the app calls this when it opens
     @GetMapping("/me")
     public UserDTO.UserResponse me(@AuthenticationPrincipal Jwt jwt) {
         Long userId = Long.valueOf(jwt.getSubject());
         return userService.getProfile(userId);
     }
+
+
+
 
     // CHANGED: replaces POST /users - fill in or edit the profile
     @PatchMapping("/me")
@@ -41,6 +50,8 @@ public class UserController {
         Long userId = Long.valueOf(jwt.getSubject());
         return userService.updateProfile(userId, req);
     }
+
+
 
 
 
