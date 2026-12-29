@@ -32,7 +32,7 @@ public class AuthController {
         return authService.login(req);
     }
 
-    @PostMapping("/setUser")
+    @PatchMapping("/setUser")
     public LoginDTO.LoginResponse setUser (@AuthenticationPrincipal Jwt jwt,@Valid @RequestBody LoginDTO.seUserRequest request){
         Long userId = Long.valueOf(jwt.getSubject());
         return authService.setUser(userId,request);
