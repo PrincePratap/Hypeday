@@ -49,7 +49,7 @@ public class AuthController {
     }
 
     @GetMapping("/search")
-    public List<SearchDTO.SearchResponse> searchUser(
+    public SearchDTO.SearchResponse searchUser(
             @AuthenticationPrincipal Jwt jwt,
             @RequestParam String nameOrUsername
     ) {

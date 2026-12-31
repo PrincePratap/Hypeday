@@ -104,7 +104,7 @@ public class AuthService {
         return  response;
     }
 
-    public List<SearchDTO.SearchResponse> searchUser(String nameOrUsername) {
+    public SearchDTO.SearchResponse searchUser(String nameOrUsername) {
 
         if (nameOrUsername == null || nameOrUsername.isBlank()) {
             throw new ApiException(
@@ -113,15 +113,26 @@ public class AuthService {
             );
         }
 
-        return userRepository.findByNameOrUsername(nameOrUsername.trim())
-                .stream()
-                .map(user -> new SearchDTO.SearchResponse(
-                        user.getAvatarUrl(),
-                        user.getName(),
-                        user.getUsername(),
-                        user.getId()
-                ))
-                .toList();
+        List<SearchDTO.UserResult> users =
+                userRepository.findByNameOrUsername(nameOrUsername.trim())
+                        .stream()
+                        .map(user -> new SearchDTO.UserResult(
+                                user.getAvatarUrl(),
+                                user.getName(),
+                                user.getUsername(),
+                                user.getId()
+                        ))
+                        .toList();
+
+        String message = users.isEmpty()
+                ? "No users found"
+                : "Users found successfully";
+
+        return new SearchDTO.SearchResponse(
+                message,
+                users.size(),
+                users
+        );
     }
 
 
