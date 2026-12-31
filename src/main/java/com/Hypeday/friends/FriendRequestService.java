@@ -1,6 +1,7 @@
 package com.Hypeday.friends;
 
 import com.Hypeday.common.ApiException;
+import com.Hypeday.friends.dto.FriendRequestListResponse;
 import com.Hypeday.friends.dto.FriendRequestResponse;
 import com.Hypeday.user.entity.User;
 import com.Hypeday.user.repository.UserRepository;
@@ -38,11 +39,22 @@ public class FriendRequestService {
     }
 
     @Transactional(readOnly = true)
-    public List<FriendRequestResponse> incoming(Long userId) {
-        return requestRepo
+    public FriendRequestListResponse incoming(Long userId) {
+
+        List<FriendRequestResponse> requests = requestRepo
                 .findByReceiverIdAndStatus(userId, FriendRequestStatus.PENDING)
                 .stream()
                 .map(FriendRequestResponse::from)
                 .toList();
+
+        String message = requests.isEmpty()
+                ? "No friend requests found"
+                : "Friend requests fetched successfully";
+
+        return new FriendRequestListResponse(
+                message,
+                requests.size(),
+                requests
+        );
     }
 }

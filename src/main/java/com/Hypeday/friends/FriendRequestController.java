@@ -1,5 +1,6 @@
 package com.Hypeday.friends;
 
+import com.Hypeday.friends.dto.FriendRequestListResponse;
 import com.Hypeday.friends.dto.FriendRequestResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -25,7 +26,9 @@ public class FriendRequestController {
     }
 
     @GetMapping("/received")
-    public List<FriendRequestResponse> incoming(@AuthenticationPrincipal Jwt jwt) {
+    public FriendRequestListResponse incoming(
+            @AuthenticationPrincipal Jwt jwt) {
+
         Long userId = Long.valueOf(jwt.getSubject());
         return service.incoming(userId);
     }

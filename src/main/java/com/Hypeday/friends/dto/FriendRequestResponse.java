@@ -4,6 +4,8 @@ import com.Hypeday.friends.FriendRequest;
 import com.Hypeday.friends.FriendRequestStatus;
 
 import java.time.Instant;
+import java.util.List;
+
 
 public record FriendRequestResponse(
         Long id,
