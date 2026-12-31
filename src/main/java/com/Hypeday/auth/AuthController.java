@@ -50,6 +50,7 @@ public class AuthController {
 
     @GetMapping("/search")
     public List<SearchDTO.SearchResponse> searchUser(
+            @AuthenticationPrincipal Jwt jwt,
             @RequestParam String nameOrUsername
     ) {
         return authService.searchUser(nameOrUsername);

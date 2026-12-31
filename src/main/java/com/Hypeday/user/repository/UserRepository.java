@@ -21,7 +21,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     WHERE LOWER(u.name) LIKE LOWER(CONCAT('%', :search, '%'))
        OR LOWER(u.username) LIKE LOWER(CONCAT('%', :search, '%'))
 """)
-    List<User> findByNameOrUsername(@Param("search") String search);   boolean existsByPhone(String phone);
+    List<User> findByNameOrUsername(@Param("search") String search);
+    boolean existsByPhone(String phone);
     boolean existsByUsername(String username);
 
     // Search friends (like a search bar)
