@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/friends/requests")
+@RequestMapping("/friends")
 @RequiredArgsConstructor
 public class FriendRequestController {
     private final FriendRequestService service;
 
 
-    @PostMapping
+    @PostMapping("/send")
     @ResponseStatus(HttpStatus.CREATED)
     public FriendRequestResponse send(@AuthenticationPrincipal Jwt jwt,
                                       @RequestParam Long receiverId) {
@@ -24,7 +24,7 @@ public class FriendRequestController {
         return service.send(userId, receiverId);
     }
 
-    @GetMapping("/incoming")
+    @GetMapping("/received")
     public List<FriendRequestResponse> incoming(@AuthenticationPrincipal Jwt jwt) {
         Long userId = Long.valueOf(jwt.getSubject());
         return service.incoming(userId);
