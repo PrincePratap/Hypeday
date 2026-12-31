@@ -1,5 +1,6 @@
-package com.Hypeday.friends;
+package com.Hypeday.friends.entitiy;
 
+import com.Hypeday.friends.FriendRequestStatus;
 import com.Hypeday.user.entity.User;
 import jakarta.persistence.*;
 

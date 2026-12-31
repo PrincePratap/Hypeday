@@ -1,10 +1,8 @@
 package com.Hypeday.friends.dto;
 
-import com.Hypeday.friends.FriendRequest;
-import com.Hypeday.friends.FriendRequestStatus;
+import com.Hypeday.friends.entitiy.FriendRequest;
 
 import java.time.Instant;
-import java.util.List;
 
 
 public record FriendRequestResponse(
