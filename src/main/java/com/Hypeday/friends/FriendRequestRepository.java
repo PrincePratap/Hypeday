@@ -25,10 +25,10 @@ public interface FriendRequestRepository extends JpaRepository<FriendRequest, Lo
     // step 3: load one request only if it belongs to me (for accept/reject)
     Optional<FriendRequest> findByIdAndReceiverId(Long id, Long receiverId);
 
-    List<Friendship> findByUserOneIdOrUserTwoId(
-            Long userOneId,
-            Long userTwoId
-    );
+//    List<Friendship> findByUserOneIdOrUserTwoId(
+//            Long userOneId,
+//            Long userTwoId
+//    );
 
 
 }
