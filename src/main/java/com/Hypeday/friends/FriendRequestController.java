@@ -35,16 +35,16 @@ public class FriendRequestController {
         return service.incoming(userId);
     }
 
-    @PatchMapping("/{requestId}/accept")
+    @PatchMapping("/accept")
     public FriendRequestResponse accept(
             @AuthenticationPrincipal Jwt jwt,
-            @PathVariable Long requestId) {
+            @RequestParam Long requestId) {
 
         Long userId = Long.valueOf(jwt.getSubject());
         return service.accept(requestId, userId);
     }
 
-    @PatchMapping("/{requestId}/reject")
+    @PatchMapping("/reject")
     public FriendRequestResponse reject(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long requestId) {
