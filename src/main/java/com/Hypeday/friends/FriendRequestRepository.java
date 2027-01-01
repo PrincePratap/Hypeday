@@ -30,10 +30,7 @@ public interface FriendRequestRepository extends JpaRepository<FriendRequest, Lo
             Long userTwoId
     );
 
-    boolean existsByUserOneIdAndUserTwoId(
-            Long userOneId,
-            Long userTwoId
-    );
+
 }
 
 
